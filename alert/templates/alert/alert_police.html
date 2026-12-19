@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Parking Alert Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #ffffff;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #2c3e50;
+            color: #ffffff;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #eef5ff;
+        }
+    </style>
+  <link rel="stylesheet" href="/static/assets/css/freelane-modern.css">
+</head>
+<body>
+
+    <h2>Parking Alert Database</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>SI No</th>
+                <th>Vehicle No</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Place</th>
+                <th>User ID</th>
+            </tr>
+
+        </thead>
+        {% for i in dd %}
+        <tbody>
+            <td>{{ i.si_no }}</td>
+            <td>{{ i.vehicle_no }}</td>
+            <td>{{ i.date}}</td>
+            <td>{{ i.time }}</td>
+            <td>{{ i.place}}</td>
+            <td>{{ i.user_id }}</td>
+        </tbody>
+        {% endfor %}
+    </table>
+</body>
+</html>

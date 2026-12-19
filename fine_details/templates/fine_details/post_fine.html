@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fine</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      background: radial-gradient(circle at top, #1a1d2b, #0e0f13);
+      font-family: 'Poppins', Arial, sans-serif;
+      color: #e6e6eb;
+      min-height: 100vh;
+    }
+
+    /* FORM CARD */
+    form {
+      background: linear-gradient(145deg, #12141b, #1a1d2b);
+      padding: 35px 40px;
+      margin: 50px auto 20px;
+      width: 380px;
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+      box-sizing: border-box;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    h1 {
+      text-align: center;
+      color: #6c7cff;
+      margin-bottom: 25px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    table {
+      width: 100%;
+    }
+
+    td {
+      padding: 10px 8px;
+      font-size: 14px;
+      color: #cfd2ff;
+      vertical-align: top;
+    }
+
+    /* INPUTS */
+    input[type="date"],
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: #0e0f13;
+      color: #ffffff;
+      box-sizing: border-box;
+      font-size: 14px;
+      outline: none;
+      resize: vertical;
+      transition: 0.3s;
+    }
+
+    select option {
+      background: #0e0f13;
+      color: #ffffff;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #6c7cff;
+      box-shadow: 0 0 0 2px rgba(108,124,255,0.25);
+    }
+
+    textarea {
+      min-height: 90px;
+    }
+
+    /* SUBMIT BUTTON */
+    input[type="submit"] {
+      background: #6c7cff;
+      color: #ffffff;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      width: 100%;
+      font-size: 15px;
+      margin-top: 10px;
+      transition: 0.3s;
+      box-shadow: 0 10px 25px rgba(108,124,255,0.4);
+    }
+
+    input[type="submit"]:hover {
+      background: #ffffff;
+      color: #6c7cff;
+      box-shadow: 0 15px 35px rgba(108,124,255,0.6);
+      transform: translateY(-2px);
+    }
+
+    /* BACK BUTTON */
+    .back-button {
+      display: block;
+      width: 220px;
+      margin: 30px auto 0;
+      padding: 12px 20px;
+      background: #1a1d2b;
+      color: #ffffff;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+      transition: 0.3s;
+    }
+
+    .back-button:hover {
+      background: #6c7cff;
+      box-shadow: 0 15px 35px rgba(108,124,255,0.6);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 480px) {
+      form {
+        width: 90%;
+        padding: 30px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="/static/assets/css/freelane-modern.css">
+</head>
+
+<body>
+
+  <form method="post">
+    {% csrf_token %}
+    <h1>Fine</h1>
+
+    <table>
+      <tr>
+        <td>User Name</td>
+        <td>
+          <select name="u" required>
+            <option value="">-- Select User --</option>
+            {% for i in us %}
+              <option value="{{ i.user_id }}">{{ i.name }}</option>
+            {% endfor %}
+          </select>
+        </td>
+      </tr>
+
+      <tr>
+        <td>Fine Date</td>
+        <td><input type="date" name="d" required></td>
+      </tr>
+
+      <tr>
+        <td>Fine Reason</td>
+        <td><textarea name="r" required></textarea></td>
+      </tr>
+
+      <tr>
+        <td>Fine Amount</td>
+        <td><input type="text" name="a" required></td>
+      </tr>
+
+      <tr>
+        <td></td>
+        <td><input type="submit" value="Submit"></td>
+      </tr>
+    </table>
+  </form>
+
+  <a href="/temp/police_homepage" class="back-button">Back to Home</a>
+
+</body>
+</html>

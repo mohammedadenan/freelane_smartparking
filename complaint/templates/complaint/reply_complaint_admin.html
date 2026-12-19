@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reply</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: radial-gradient(circle at top, #1a1d2b, #0e0f13);
+      font-family: 'Poppins', Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #e6e6eb;
+    }
+
+    /* FORM CARD */
+    form {
+      background: linear-gradient(145deg, #12141b, #1a1d2b);
+      padding: 35px 45px;
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+      width: 380px;
+      box-sizing: border-box;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    h1 {
+      text-align: center;
+      color: #6c7cff;
+      margin-bottom: 25px;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    table {
+      width: 100%;
+    }
+
+    td {
+      padding: 10px 5px;
+      font-size: 14px;
+      color: #cfd2ff;
+    }
+
+    /* INPUT */
+    input[type="text"] {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: #0e0f13;
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+      box-sizing: border-box;
+      transition: 0.3s;
+    }
+
+    input[type="text"]:focus {
+      border-color: #6c7cff;
+      box-shadow: 0 0 0 2px rgba(108,124,255,0.25);
+    }
+
+    /* BUTTONS */
+    input[type="submit"],
+    .back-button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      background: #6c7cff;
+      border: none;
+      border-radius: 10px;
+      color: #ffffff;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 15px;
+      text-align: center;
+      text-decoration: none;
+      display: block;
+      transition: 0.3s;
+      box-shadow: 0 10px 25px rgba(108,124,255,0.4);
+    }
+
+    input[type="submit"]:hover,
+    .back-button:hover {
+      background: #ffffff;
+      color: #6c7cff;
+      box-shadow: 0 15px 35px rgba(108,124,255,0.6);
+      transform: translateY(-2px);
+    }
+
+    .back-button {
+      background: #1a1d2b;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    }
+
+    .back-button:hover {
+      background: #ff4c4c;
+      color: #ffffff;
+      box-shadow: 0 15px 35px rgba(255,76,76,0.6);
+    }
+
+    @media (max-width: 480px) {
+      form {
+        width: 90%;
+        padding: 30px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="/static/assets/css/freelane-modern.css">
+</head>
+
+<body>
+  <center>
+
+    <form method="post">
+      {% csrf_token %}
+      <h1>Reply</h1>
+
+      <table>
+        <tr>
+          <td>Reply</td>
+          <td><input type="text" name="policereply" required></td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <input type="submit" value="Submit">
+          </td>
+        </tr>
+      </table>
+    </form>
+
+    <a href="/temp/admin_homepage" class="back-button">Back to Home</a>
+
+  </center>
+</body>
+</html>

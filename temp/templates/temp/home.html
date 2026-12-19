@@ -1,0 +1,541 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreeLane | Smart No Parking Alert</title>
+
+    <link href="/static/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #087f8c;
+            --dark: #172b3a;
+            --muted: #647786;
+            --light: #f4f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--dark);
+            background: #f7fafb;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* NAVBAR */
+
+        .fl-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,.97);
+            border-bottom: 1px solid #e8eff1;
+            box-shadow: 0 5px 25px rgba(0,0,0,.05);
+        }
+
+        .fl-nav {
+            min-height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .fl-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--dark);
+            font-family: 'Manrope', sans-serif;
+            font-size: 27px;
+            font-weight: 800;
+        }
+
+        .fl-logo-icon {
+            width: 43px;
+            height: 43px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary);
+            color: white;
+            border-radius: 12px;
+            font-size: 21px;
+        }
+
+        .fl-logo span:last-child {
+            color: var(--primary);
+        }
+
+        .fl-links {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            list-style: none;
+            margin: 0;
+        }
+
+        .fl-links a,
+        .register-menu summary {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 11px 17px;
+            border-radius: 9px;
+            color: #415564;
+            font-size: 14px;
+            font-weight: 700;
+            transition: .2s;
+            cursor: pointer;
+        }
+
+        .fl-links a:hover,
+        .register-menu summary:hover {
+            color: var(--primary);
+            background: #eaf5f5;
+        }
+
+        .fl-links .active {
+            color: var(--primary);
+            background: #eaf5f5;
+        }
+
+        .register-menu {
+            position: relative;
+        }
+
+        .register-menu summary {
+            list-style: none;
+        }
+
+        .register-menu summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .register-dropdown {
+            position: absolute;
+            top: 45px;
+            right: 0;
+            min-width: 195px;
+            padding: 8px;
+            background: white;
+            border: 1px solid #e5edef;
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(0,0,0,.12);
+        }
+
+        .register-dropdown a {
+            display: block;
+            padding: 11px 12px;
+        }
+
+        .mobile-menu {
+            display: none;
+        }
+
+        /* HERO */
+
+        .hero-section {
+            min-height: 590px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background:
+                linear-gradient(90deg, rgba(8,27,39,.88), rgba(8,35,47,.42)),
+                url('/static/assets/img/image/774124930623014.jpg')
+                center/cover no-repeat;
+        }
+
+        .hero-content {
+            max-width: 760px;
+            padding: 90px 0;
+            color: white;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 9px 16px;
+            margin-bottom: 23px;
+            border: 1px solid rgba(255,255,255,.3);
+            border-radius: 30px;
+            color: #baf0eb;
+            background: rgba(255,255,255,.1);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(42px, 6vw, 68px);
+            line-height: 1.12;
+            font-weight: 800;
+            margin-bottom: 22px;
+        }
+
+        .hero-content h1 span {
+            color: #70ddd3;
+        }
+
+        .hero-content p {
+            max-width: 600px;
+            color: rgba(255,255,255,.85);
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        /* ABOUT */
+
+        .about-section {
+            padding: 90px 0;
+        }
+
+        .section-label {
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(30px, 4vw, 42px);
+            font-weight: 800;
+            margin-bottom: 35px;
+        }
+
+        .about-card {
+            max-width: 900px;
+            margin: auto;
+            padding: 42px;
+            background: white;
+            border: 1px solid #e3edef;
+            border-radius: 20px;
+            box-shadow: 0 15px 45px rgba(28,62,76,.06);
+        }
+
+        .about-card p {
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+
+        .about-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .about-note {
+            max-width: 900px;
+            margin: 23px auto 0;
+            padding: 17px 22px;
+            border: 1px solid #d8eceb;
+            border-radius: 13px;
+            background: #eff8f7;
+            color: #35616a;
+            font-weight: 600;
+        }
+
+        .about-note i {
+            color: var(--primary);
+            margin-right: 10px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            padding: 23px 0;
+            background: white;
+            border-top: 1px solid #e5edef;
+            color: #71818c;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .footer strong {
+            color: var(--primary);
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 767px) {
+
+            .fl-nav {
+                min-height: 72px;
+            }
+
+            .fl-logo {
+                font-size: 24px;
+            }
+
+            .desktop-nav {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+                position: relative;
+            }
+
+            .mobile-menu summary {
+                width: 43px;
+                height: 43px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid #dce8eb;
+                border-radius: 10px;
+                color: var(--primary);
+                font-size: 23px;
+                cursor: pointer;
+                list-style: none;
+            }
+
+            .mobile-dropdown {
+                position: absolute;
+                top: 55px;
+                right: 0;
+                width: 230px;
+                padding: 12px;
+                background: white;
+                border-radius: 13px;
+                box-shadow: 0 12px 30px rgba(0,0,0,.13);
+            }
+
+            .mobile-dropdown > a {
+                display: block;
+                padding: 12px;
+                color: var(--dark);
+                font-weight: 600;
+                border-radius: 8px;
+            }
+
+            .mobile-dropdown > a:hover {
+                background: #eaf5f5;
+                color: var(--primary);
+            }
+
+            .mobile-dropdown .register-menu {
+                width: 100%;
+            }
+
+            .mobile-dropdown .register-menu summary {
+                width: 100%;
+                height: auto;
+                border: none;
+                font-size: 14px;
+                color: var(--dark);
+                justify-content: flex-start;
+            }
+
+            .mobile-dropdown .register-dropdown {
+                position: static;
+                box-shadow: none;
+                border: none;
+                padding-left: 15px;
+            }
+
+            .hero-section {
+                min-height: 500px;
+                background-position: 58% center;
+            }
+
+            .hero-content {
+                padding: 70px 0;
+            }
+
+            .hero-content p {
+                font-size: 16px;
+            }
+
+            .about-section {
+                padding: 65px 0;
+            }
+
+            .about-card {
+                padding: 28px 22px;
+            }
+
+            .about-card p {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="fl-header">
+        <div class="container">
+            <div class="fl-nav">
+
+                <a href="" class="fl-logo">
+                    <span class="fl-logo-icon">
+                        <i class="bi bi-signpost-split-fill"></i>
+                    </span>
+                    <span>Free<span>Lane</span></span>
+                </a>
+
+                <nav class="desktop-nav">
+                    <ul class="fl-links">
+
+                        <li>
+                            <a href="" class="active">Home</a>
+                        </li>
+
+                        <li>
+                            <a href="/login/login/">Login</a>
+                        </li>
+
+                        <li>
+                            <details class="register-menu">
+                                <summary>
+                                    Register
+                                    <i class="bi bi-chevron-down"></i>
+                                </summary>
+
+                                <div class="register-dropdown">
+                                    <a href="/user_register/user_reg/">
+                                        <i class="bi bi-person"></i> User
+                                    </a>
+
+                                    <a href="/police_register/police/">
+                                        <i class="bi bi-shield-check"></i> Police
+                                    </a>
+                                </div>
+                            </details>
+                        </li>
+
+                    </ul>
+                </nav>
+
+                <!-- MOBILE NAVBAR -->
+
+                <details class="mobile-menu">
+                    <summary>
+                        <i class="bi bi-list"></i>
+                    </summary>
+
+                    <nav class="mobile-dropdown">
+                        <a href="">Home</a>
+                        <a href="/login/login/">Login</a>
+
+                        <details class="register-menu">
+                            <summary>
+                                Register
+                                <i class="bi bi-chevron-down"></i>
+                            </summary>
+
+                            <div class="register-dropdown">
+                                <a href="/user_register/user_reg/">User</a>
+                                <a href="/police_register/police/">Police</a>
+                            </div>
+                        </details>
+                    </nav>
+                </details>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero-section">
+        <div class="container">
+
+            <div class="hero-content">
+
+                <div class="hero-tag">
+                    <i class="bi bi-shield-check"></i>
+                    SMART PARKING SOLUTION
+                </div>
+
+                <h1>
+                    No Parking.<br>
+                    <span>No Problem.</span>
+                </h1>
+
+                <p>
+                    Stay stress-free with FreeLane. Get timely
+                    no-parking alerts and help keep access lanes
+                    clear, safe and moving.
+                </p>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+
+    <section class="about-section">
+
+        <div class="container">
+
+            <div class="text-center">
+
+                <div class="section-label">
+                    WHO WE ARE
+                </div>
+
+                <h2 class="section-title">
+                    A Smarter Way to Keep Lanes Clear
+                </h2>
+
+            </div>
+
+            <div class="about-card">
+
+                <p>
+                    At FreeLane, we believe parking and traffic
+                    shouldn't control your day. Our mission is simple
+                    — to keep your lanes clear and your journey smooth.
+                    We provide instant no-parking alerts so you never
+                    face the stress of blocked vehicles.
+                </p>
+
+                <p>
+                    Along with that, FreeLane also delivers real-time
+                    traffic updates, helping you choose the best routes
+                    and save time on the road. Our team is passionate
+                    about solving everyday city problems with smart,
+                    easy-to-use technology. With FreeLane, you can
+                    drive, park and travel with confidence.
+                </p>
+
+            </div>
+
+            <div class="about-note">
+                <i class="bi bi-info-circle-fill"></i>
+                FreeLane — Smart No-Parking Alert System
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+        <div class="container">
+            © 2026 <strong>FREELANE</strong> · All Rights Reserved
+        </div>
+    </footer>
+
+</body>
+</html>

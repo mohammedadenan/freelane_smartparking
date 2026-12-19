@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>FreeLane | User Dashboard</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #0e0f13;
+      color: #e6e6eb;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER */
+    header {
+      background: rgba(20, 22, 30, 0.95);
+      backdrop-filter: blur(10px);
+      color: white;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    header a.logo {
+      color: white;
+      text-decoration: none;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    header .btns a {
+      padding: 9px 22px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      margin-left: 12px;
+      transition: 0.3s;
+    }
+
+    header .btns a[href="#hero"] {
+      background: #6c7cff;
+      color: white;
+    }
+
+    header .btns a[href="/temp/home/"] {
+      background: #ff4c4c;
+      color: white;
+    }
+
+    header .btns a:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(108,124,255,0.5);
+    }
+
+    /* WELCOME */
+    .welcome-section {
+      text-align: center;
+      margin: 35px 0 20px;
+    }
+
+    .welcome-section h1 {
+      font-size: 30px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .welcome-section p {
+      font-size: 16px;
+      color: #b8bbff;
+    }
+
+    /* MAIN */
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      padding-bottom: 120px;
+    }
+
+    .icon-grid {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 60px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 30px 10px;
+      max-width: 160%;
+    }
+
+    .icon-grid::-webkit-scrollbar {
+      height: 10px;
+    }
+
+    .icon-grid::-webkit-scrollbar-thumb {
+      background: #2a2d3e;
+      border-radius: 4px;
+    }
+
+    /* ICON BOX */
+    .icon-box {
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(145deg, #1a1d2b, #12141b);
+      transition: 0.4s;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.6);
+      border: 1px solid rgba(255,255,255,0.06);
+      flex-shrink: 0;
+    }
+
+    .icon-box:hover {
+      transform: translateY(-10px) scale(1.08);
+      box-shadow: 0 20px 40px rgba(108,124,255,0.4);
+    }
+
+    .icon-box img {
+      width: 65px;
+      height: 65px;
+      object-fit: contain;
+      filter: brightness(1.05);
+    }
+
+    .icon-box span {
+      margin-top: 12px;
+      text-align: center;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #0b0c10;
+      color: #9aa0ff;
+      padding: 15px 0;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    @media (max-width: 768px) {
+      .icon-grid {
+        gap: 35px;
+      }
+
+      .icon-box {
+        width: 130px;
+        height: 130px;
+      }
+
+      .icon-box img {
+        width: 45px;
+        height: 45px;
+      }
+
+      header .btns a {
+        padding: 8px 16px;
+        font-size: 14px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="/static/assets/css/freelane-modern.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <a href="#" class="logo">FreeLane</a>
+    <div class="btns">
+      <a href="#hero">Home</a>
+      <a href="/temp/home/">Logout</a>
+    </div>
+  </header>
+
+  <!-- WELCOME -->
+  <section class="welcome-section">
+    <h1>Welcome back, {{ username|default:"User" }}!</h1>
+    <p>Glad to see you again. Explore your dashboard below.</p>
+  </section>
+
+  <!-- MAIN -->
+  <main>
+    <section id="hero">
+      <div class="icon-grid">
+
+        <a href="/traffic_updates/view_traffic/" style="text-decoration:none;">
+          <div class="icon-box">
+            <img src="/static/assets/img/image/WhatsApp Image 2025-10-08 at 19.57.07_de572030.jpg">
+            <span>TRAFFIC</span>
+          </div>
+        </a>
+
+        <a href="/complaint/post/" style="text-decoration:none;">
+          <div class="icon-box">
+            <img src="/static/assets/img/image/download.png">
+            <span>COMPLAINTS</span>
+          </div>
+        </a>
+
+        <a href="/available_parking_areas/view_user/" style="text-decoration:none;">
+          <div class="icon-box">
+            <img src="/static/assets/img/image/ChatGPT Image Oct 5, 2025, 12_24_40 PM.png">
+            <span>PARKING</span>
+          </div>
+        </a>
+
+        <a href="/fine_details/view/" style="text-decoration:none;">
+          <div class="icon-box">
+            <img src="/static/assets/img/image/ChatGPT Image Oct 10, 2025, 02_17_48 PM.png">
+            <span>FINE</span>
+          </div>
+        </a>
+
+        <a href="/feedback/post_feedback/" style="text-decoration:none;">
+          <div class="icon-box">
+            <img src="/static/assets/img/image/WhatsApp Image 2025-10-10 at 15.27.40_bb01b937.jpg" style="width:75px;height:75px;">
+            <span>FEEDBACK</span>
+          </div>
+        </a>
+
+        <a href="/user_register/view/" style="text-decoration:none;">
+          <div class="icon-box">
+            <img src="/static/assets/img/image/0236.png">
+            <span>STATUS</span>
+          </div>
+        </a>
+
+          <a href="/alert/alert/" style="text-decoration:none;">
+          <div class="icon-box">
+            <img src="/static/assets/img/image/0236.png">
+            <span>ALERT</span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© <strong>FreeLane</strong> All Rights Reserved</p>
+  </footer>
+
+</body>
+</html>

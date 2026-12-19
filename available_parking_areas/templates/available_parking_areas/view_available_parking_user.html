@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Area Availability</title>
+
+  <style>
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      background: radial-gradient(circle at top, #1a1d2b, #0e0f13);
+      margin: 0;
+      padding: 30px 15px;
+      color: #e6e6eb;
+    }
+
+    h2 {
+      text-align: center;
+      color: #ffffff;
+      margin-bottom: 25px;
+      letter-spacing: 1px;
+      font-weight: 800;
+    }
+
+    /* TABLE */
+    table {
+      margin: 0 auto;
+      border-collapse: collapse;
+      width: 95%;
+      max-width: 1100px;
+      background: linear-gradient(145deg, #12141b, #1a1d2b);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 14px;
+    }
+
+    th {
+      background: #6c7cff;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) {
+      background-color: rgba(255,255,255,0.03);
+    }
+
+    tr:hover {
+      background-color: rgba(108,124,255,0.15);
+      transition: 0.2s;
+    }
+
+    td {
+      color: #d0d2ff;
+    }
+
+    /* BACK BUTTON */
+    .back-button {
+      display: block;
+      width: 220px;
+      margin: 35px auto 0;
+      padding: 12px 20px;
+      text-align: center;
+      background: #1a1d2b;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 25px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+      transition: 0.3s;
+    }
+
+    .back-button:hover {
+      background: #6c7cff;
+      color: #ffffff;
+      box-shadow: 0 15px 35px rgba(108,124,255,0.6);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      th, td {
+        padding: 10px;
+        font-size: 13px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="/static/assets/css/freelane-modern.css">
+</head>
+
+<body>
+
+  <h2>Availability</h2>
+
+  <table>
+    <tr>
+      <th>Area</th>
+      <th>Availability</th>
+      <th>Police Name</th>
+      <th>Latitude</th>
+      <th>Longitude</th>
+    </tr>
+
+    {% for i in av %}
+    <tr>
+      <td>{{ i.area }}</td>
+      <td>{{ i.availibility }}</td>
+      <td>{{ i.police.name }}</td>
+      <td>{{ i.latitude }}</td>
+      <td>{{ i.longitude }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <a href="/temp/user_homepage/" class="back-button">Back to Home</a>
+
+</body>
+</html>
