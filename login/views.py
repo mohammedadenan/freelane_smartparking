@@ -49,7 +49,7 @@ def login(request):
                     'msg':objlist,
                 }
                 return render(request,'login/login.html',context)
-    return render(request,'login/login.html')
+    return render(request,'login/index.html')
 from django.http import HttpResponseRedirect
 
 from rest_framework.views import APIView, Response
