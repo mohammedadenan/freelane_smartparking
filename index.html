@@ -19,7 +19,7 @@
     .back-button {
       display: block;
       width: 160px;
-      margin: 0 auto 35px auto;
+      margin: 35px auto 0 auto;
       padding: 12px 0;
       background: #1a1d2b;
       color: #ffffff;
@@ -121,21 +121,13 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="/static/assets/css/freelane-modern.css">
+
+  <link rel="stylesheet" href="static/assets/css/freelane-modern.css">
 </head>
 
 <body>
 
-<div id="alertMessage">
-  {% if msg %}
-  <script>
-    alert("{{ msg }}")
-  </script>
-  {% endif %}
-</div>
-
-<form method="post">
-  {% csrf_token %}
+<form onsubmit="event.preventDefault(); alert('Demo page only: login needs the Django backend.');">
   <h1>Login</h1>
 
   <table>
@@ -154,8 +146,7 @@
   </table>
 </form>
 
-<br>
-<a href="/temp/home/" class="back-button">Back to Home</a>
+<a href="#" class="back-button">Back to Home</a>
 
 </body>
 </html>
