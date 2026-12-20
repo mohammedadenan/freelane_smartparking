@@ -13,7 +13,7 @@ def post_complaints(request):
         c.user_id=ss
         c.reply='pending'
         c.save()
-    return render(request,'complaint/post_complaints.html')
+    return render(request,'complaint/index.html')
 
 
 def reply_complaint_admin(request,idd):

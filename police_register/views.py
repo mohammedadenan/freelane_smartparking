@@ -30,7 +30,7 @@ def view_police(request):
     context={
         'po':obj
     }
-    return render(request,'police_register/manage_police.html',context)
+    return render(request,'police_register/index.html',context)
 
 def accept(request,idd):
     obj=PoliceRegister.objects.get(badge_id=idd)

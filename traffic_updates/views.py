@@ -10,7 +10,7 @@ def post_traffic_updates(request):
       obj.latitude=request.POST.get('latitude')
       obj.description=request.POST.get('description')
       obj.save()
-    return render(request,'traffic _update/traffic_updates.html')
+    return render(request,'traffic _update/index.html')
 
 
 def view_traffic_updates(request):

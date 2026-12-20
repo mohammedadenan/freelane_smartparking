@@ -11,7 +11,7 @@ def post_feedback(request):
         f.date=datetime.datetime.today()
         f.user_id=ss
         f.save()
-    return render(request,'feedback/post_feedback.html')
+    return render(request,'feedback/index.html')
 
 
 def view_feedback (request):

@@ -13,6 +13,6 @@ def alert_user (request):
     context={
         'dd':obj
     }
-    return render(request,'alert/alert_police.html',context)
+    return render(request,'alert/index.html',context)
 
 

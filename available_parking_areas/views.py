@@ -13,7 +13,7 @@ def post_available(request):
         obj.longitude=request.POST.get('Longitude')
         obj.police_id=ss
         obj.save()
-    return render(request,'available_parking_areas/post_available.html')
+    return render(request,'available_parking_areas/index.html')
 
 
 def view_available_parking(request):

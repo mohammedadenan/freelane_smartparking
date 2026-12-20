@@ -27,7 +27,7 @@ def manage_user(request):
     context={
         'us':obj
     }
-    return render(request,'user_register/Manage_User.html',context)
+    return render(request,'user_register/index.html',context)
 
 def accept(request,idd):
     obj=UserRegistration.objects.get(user_id=idd)

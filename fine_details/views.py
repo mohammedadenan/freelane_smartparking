@@ -16,7 +16,7 @@ def post_fine(request):
         obj.fine_date=request.POST.get('d')
         obj.user_id=request.POST.get('u')
         obj.save()
-    return render(request,'fine_details/post_fine.html',context)
+    return render(request,'fine_details/index.html',context)
 
 
 def view_fine(request):
