@@ -2,7 +2,7 @@ from django.shortcuts import render
 
 # Create your views here.
 def admin_homepage(request):
-    return render(request,'temp/admin.html')
+    return render(request,'temp/index.html')
 
 
 def home(request):
